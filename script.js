@@ -25,7 +25,7 @@ const descriptionInput = document.getElementById('description');
 const titleError = document.getElementById('title-error');
 const descriptionError = document.getElementById('description-error');
 
-
+// after html load
 window.onload = fetchBlogs;
 
 
