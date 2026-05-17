@@ -1,0 +1,19 @@
+{
+  "blogs": [
+    {
+      "id": "1",
+      "title": "Welcome to my blog",
+      "description": "This is my first blog post about learning JavaScript and web development"
+    },
+    {
+      "id": "2",
+      "title": "Understanding JSON Server",
+      "description": "JSON Server is a great tool for creating fake REST APIs quickly for testing and development purposes"
+    },
+    {
+      "id": "3",
+      "title": "JavaScript tips and tricks",
+      "description": "Learning JavaScript can be fun when you understand the basics and practice regularly"
+    }
+  ]
+}

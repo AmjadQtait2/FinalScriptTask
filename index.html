@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1> Blog Management System</h1>
+        
+        <!-- Blogs Section -->
+        <section class="blogs-section">
+            <h2>All Blogs</h2>
+            <div id="blogs-container" class="blogs-grid">
+                <!-- Blogs will be displayed here -->
+            </div>
+        </section>
+
+        <!-- Add New Blog Section -->
+        <section class="new-blog-section">
+            <h2>  Add New Blog</h2>
+            <form id="blog-form">
+                <div class="form-group">
+                    <label for="title">Title:</label>
+                    <input 
+                        type="text" 
+                        id="title" 
+                        name="title" 
+                        placeholder="Enter blog title (max 50 characters)"
+                        required
+                    >
+                    <span class="error-message" id="title-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description:</label>
+                    <textarea 
+                        id="description" 
+                        name="description" 
+                        rows="6"
+                        placeholder="Enter blog description (max 1000 characters)"
+                        required
+                    ></textarea>
+                    <span class="error-message" id="description-error"></span>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Blog</button>
+            </form>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
