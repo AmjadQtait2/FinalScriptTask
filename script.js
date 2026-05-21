@@ -1,9 +1,11 @@
-
 const API_URL = 'http://localhost:3000/blogs';
 
 
 //  Regular Expressions for Validation
 
+const arabicRegex = /[\u0600-\u06FF]/;
+const specialCharRegex = /[^A-Za-z0-9\s]/;
+const startWithCapitalRegex = /^[A-Z]/;
 
 
  // Title Validation Rules
@@ -25,7 +27,7 @@ const descriptionInput = document.getElementById('description');
 const titleError = document.getElementById('title-error');
 const descriptionError = document.getElementById('description-error');
 
-
+// after html load
 window.onload = fetchBlogs;
 
 
@@ -106,67 +108,47 @@ async function deleteBlog(id) {
 
 //  Form Validation Functions
 
+function validateField(fieldName, value) {
+    const errorElement = fieldName === 'title' ? titleError : descriptionError;
+    const maxLength = fieldName === 'title' ? 50 : 1000;
+    const regex = fieldName === 'title' ? titleRegex : descriptionRegex;
+    const cleanValue = value.trim();
 
+    errorElement.textContent = '';
+    errorElement.style.color = 'red'; 
+    
+    if (cleanValue === '') {
+        errorElement.textContent = ` ${fieldName === 'title' ? 'Title' : 'Description'} is required`;
+        return false;
+    }
+    
+    if (value.length >= maxLength) {
+        errorElement.textContent = ` ${fieldName === 'title' ? 'Title' : 'Description'} must be less than ${maxLength} characters`;
+        return false;
+    }
+    
+    if (arabicRegex.test(value)) {
+        errorElement.textContent = ' Arabic characters are not allowed';
+        return false;
+    }
 
- // Validate title field
- 
-function validateTitle(title) {
-    
-    titleError.textContent = '';
-    titleError.style.color = 'red'; 
-    
-    
-    if (title.trim() === '') {
-        titleError.textContent = ' Title is required';
+    if (fieldName === 'title' && !startWithCapitalRegex.test(cleanValue)) {
+        errorElement.textContent = ' Title must start with a Capital letter';
         return false;
     }
-    
-    
-    if (title.length >= 50) {
-        titleError.textContent = ' Title must be less than 50 characters';
-        return false;
-    }
-    
-    
-    if (!titleRegex.test(title)) {
-        titleError.textContent = ' Title format is invalid';
-        return false;
-    }
-    
-    titleError.textContent = ' Valid';
-    titleError.style.color = '#2ecc71';
-    return true;
-}
 
-
- // Validate description field
- 
-function validateDescription(description) {
-    
-    descriptionError.textContent = '';
-    descriptionError.style.color = 'red'; 
-    
-    
-    if (description.trim() === '') {
-        descriptionError.textContent = ' Description is required';
+    if (specialCharRegex.test(value)) {
+        errorElement.textContent = ' Special characters are not allowed';
         return false;
     }
     
-    
-    if (description.length >= 1000) {
-        descriptionError.textContent = ' Description must be less than 1000 characters';
+    if (!regex.test(cleanValue)) {
+        errorElement.textContent = ` ${fieldName === 'title' ? 'Title' : 'Description'} format is invalid`;
         return false;
     }
     
-    
-    if (!descriptionRegex.test(description)) {
-        descriptionError.textContent = ' Description format is invalid';
-        return false;
-    }
-    
-
-    descriptionError.textContent = ' Valid';
-    descriptionError.style.color = '#2ecc71';
+    errorElement.textContent = ' Valid';
+    errorElement.style.color = '#2ecc71';
     return true;
 }
 
@@ -174,11 +156,11 @@ function validateDescription(description) {
 //  Real-time validation on input
 
 titleInput.addEventListener('input', (e) => {
-    validateTitle(e.target.value);
+    validateField('title', e.target.value);
 });
 
 descriptionInput.addEventListener('input', (e) => {
-    validateDescription(e.target.value);
+    validateField('description', e.target.value);
 });
 
 
@@ -194,8 +176,8 @@ blogForm.addEventListener('submit', async (e) => {
     const description = descriptionInput.value.trim();
     
     
-    const isTitleValid = validateTitle(title);
-    const isDescriptionValid = validateDescription(description);
+    const isTitleValid = validateField('title', titleInput.value);
+    const isDescriptionValid = validateField('description', descriptionInput.value);
     
             
     if (!isTitleValid || !isDescriptionValid) {
@@ -218,7 +200,7 @@ blogForm.addEventListener('submit', async (e) => {
         
         const response = await fetch(API_URL, {
             method: 'POST',
-            headers: {                                                                        
+            headers: {                                                                                                        
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify(newBlog)
@@ -230,7 +212,7 @@ blogForm.addEventListener('submit', async (e) => {
         
         const addedBlog = await response.json();
         console.log('Blog added successfully:', addedBlog);
-        
+    
         // Clear form
         blogForm.reset();
         titleError.textContent = '';
@@ -247,5 +229,3 @@ blogForm.addEventListener('submit', async (e) => {
         alert('Failed to add blog. Please try again.');
     }
 });
-
-
