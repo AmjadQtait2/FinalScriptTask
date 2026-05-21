@@ -1,19 +1,19 @@
 {
   "blogs": [
     {
-      "id": "1",
-      "title": "Welcome to my blog",
-      "description": "This is my first blog post about learning JavaScript and web development"
+      "id": "1779338022563",
+      "title": "FirstBlog",
+      "description": "this is the first blog"
     },
     {
-      "id": "2",
-      "title": "Understanding JSON Server",
-      "description": "JSON Server is a great tool for creating fake REST APIs quickly for testing and development purposes"
+      "id": "1779338041014",
+      "title": "SecondBlog",
+      "description": "this is the second blog"
     },
     {
-      "id": "3",
-      "title": "JavaScript tips and tricks",
-      "description": "Learning JavaScript can be fun when you understand the basics and practice regularly"
+      "id": "1779338062392",
+      "title": "Third Blog",
+      "description": "this is the third blog"
     }
   ]
 }
